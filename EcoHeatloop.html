@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoHeat Loop | Intelligent Hotel Energy Recovery System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles */
+        :root {
+            --primary: #2E8B57;
+            --secondary: #1E90FF;
+            --accent: #FF7F50;
+            --dark: #2C3E50;
+            --light: #F8F9FA;
+            --gray: #6C757D;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background: var(--primary);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: #267349;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background: #1a7ee6;
+        }
+        
+        /* Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 180px 0 100px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .hero-btns {
+            margin-top: 30px;
+        }
+        
+        .hero-btns .btn {
+            margin: 0 10px;
+        }
+        
+        /* Stats Section */
+        .stats {
+            background-color: var(--light);
+            padding: 60px 0;
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .stat-text {
+            font-size: 1.1rem;
+            color: var(--gray);
+        }
+        
+        /* Product Section */
+        .product-demo {
+            background-color: white;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .product-icon {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .product-content {
+            padding: 25px;
+        }
+        
+        .product-content h3 {
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        /* Solutions Section */
+        .solutions {
+            background-color: var(--light);
+        }
+        
+        .solution-selector {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .solution-tab {
+            padding: 12px 25px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .solution-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .solution-content {
+            display: none;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .solution-content.active {
+            display: block;
+        }
+        
+        .solution-content h3 {
+            margin-bottom: 20px;
+        }
+        
+        .solution-content ul {
+            padding-left: 20px;
+            margin-top: 15px;
+        }
+        
+        .solution-content li {
+            margin-bottom: 10px;
+        }
+        
+        /* ROI Calculator */
+        .calculator {
+            background-color: white;
+        }
+        
+        .calculator-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .calculator-inputs, .calculator-results {
+            background: var(--light);
+            padding: 30px;
+            border-radius: 10px;
+        }
+        
+        .calculator-input {
+            margin-bottom: 20px;
+        }
+        
+        .calculator-input label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .calculator-input input, .calculator-input select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .result-item strong {
+            color: var(--primary);
+        }
+        
+        /* Sustainability Section */
+        .sdgs {
+            background-color: var(--light);
+        }
+        
+        .sdgs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .sdg-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .sdg-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        /* Case Studies */
+        .case-studies {
+            background-color: white;
+        }
+        
+        .case-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .case-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .case-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .case-content {
+            padding: 25px;
+        }
+        
+        .case-content h4 {
+            margin-bottom: 10px;
+        }
+        
+        /* Support Section */
+        .support {
+            background-color: var(--light);
+        }
+        
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .support-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .support-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        /* Contact Section */
+        .contact {
+            background-color: white;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .contact-form {
+            background: var(--light);
+            padding: 40px;
+            border-radius: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .contact-info {
+            padding: 20px;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+        
+        .info-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-right: 15px;
+            margin-top: 5px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .hero-btns .btn {
+                display: block;
+                margin: 10px auto;
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">EcoHeat<span>Loop</span></a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#product">Product</a></li>
+                    <li><a href="#solutions">Solutions</a></li>
+                    <li><a href="#economics">Economics</a></li>
+                    <li><a href="#sustainability">Sustainability</a></li>
+                    <li><a href="#cases">Case Studies</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Transform Hotel Waste Heat into Valuable Resources</h1>
+            <p>EcoHeat Loop Intelligent Energy Recovery System captures and reuses waste heat from air conditioning exhaust and shower wastewater, helping hotels reduce energy costs by 25-40% while supporting sustainable development goals.</p>
+            <div class="hero-btns">
+                <a href="#contact" class="btn">Request Free Energy Audit</a>
+                <a href="#product" class="btn btn-secondary">Learn About the System</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Stats -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-number">30%</div>
+                    <div class="stat-text">Average Energy Savings</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">3-5 Years</div>
+                    <div class="stat-text">Return on Investment</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">40%</div>
+                    <div class="stat-text">Carbon Emission Reduction</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">15+ Years</div>
+                    <div class="stat-text">System Lifespan</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Section -->
+    <section class="section product-demo" id="product">
+        <div class="container">
+            <div class="section-title">
+                <h2>Product Overview</h2>
+                <p>Discover the core components and working principles of the EcoHeat Loop System</p>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-icon" style="background-color: #e0f7fa;">
+                        <i class="fas fa-wind" style="font-size: 4rem; color: var(--primary);"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3>Exhaust Heat Recovery Unit</h3>
+                        <p>Recovers high-temperature heat (45-55°C) from air conditioning exhaust through a proprietary filtration system, removing harmful gases and impurities to create clean thermal energy.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon" style="background-color: #e8f5e9;">
+                        <i class="fas fa-shower" style="font-size: 4rem; color: var(--primary);"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3>Wastewater Heat Exchanger</h3>
+                        <p>Captures medium-temperature heat (35-40°C) from shower wastewater, preheating incoming cold water through heat exchange technology to reduce heating energy requirements.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon" style="background-color: #fff3e0;">
+                        <i class="fas fa-brain" style="font-size: 4rem; color: var(--primary);"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3>AI Control System</h3>
+                        <p>Intelligently schedules thermal energy distribution based on real-time data analysis, prioritizing hot water needs for swimming pools, guest rooms, and spa facilities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section class="section solutions" id="solutions">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tailored Solutions</h2>
+                <p>Customized systems for different hotel types and sizes</p>
+            </div>
+            <div class="solution-selector">
+                <div class="solution-tab active" data-target="resort">Resorts & Luxury Hotels</div>
+                <div class="solution-tab" data-target="business">Business Hotels</div>
+                <div class="solution-tab" data-target="boutique">Boutique Hotels</div>
+                <div class="solution-tab" data-target="apartment">Serviced Apartments</div>
+            </div>
+            <div class="solution-content active" id="resort">
+                <h3>Resort & Luxury Hotel Solution</h3>
+                <p>For large resorts and luxury hotels, the EcoHeat Loop system efficiently recovers heat from air conditioning exhaust and substantial shower wastewater, prioritizing supply to swimming pools, spa centers, and guest room hot water systems. The modular design allows flexible scaling according to hotel size.</p>
+                <ul>
+                    <li>Large central heat pump system supporting multi-zone thermal distribution</li>
+                    <li>Priority fulfillment of swimming pool and spa temperature requirements</li>
+                    <li>Intelligent scheduling system adjusts energy allocation based on occupancy</li>
+                    <li>Seamless integration with existing hotel management systems</li>
+                </ul>
+            </div>
+            <div class="solution-content" id="business">
+                <h3>Business Hotel Solution</h3>
+                <p>Optimized for the high room turnover characteristic of business hotels, the system adjusts energy distribution strategies during peak periods to ensure stable hot water supply for all rooms while maximizing energy recovery efficiency.</p>
+                <ul>
+                    <li>Intelligent scheduling algorithm for morning and evening peak usage</li>
+                    <li>Compact design suitable for limited urban hotel spaces</li>
+                    <li>Quick return on investment, typically 3-4 years</li>
+                    <li>Remote monitoring and maintenance support</li>
+                </ul>
+            </div>
+            <div class="solution-content" id="boutique">
+                <h3>Boutique Hotel Solution</h3>
+                <p>Cost-effective solution for small boutique hotels with moderate system size, easy installation that preserves the hotel's original design aesthetics, while significantly reducing operational costs.</p>
+                <ul>
+                    <li>Compact modular design for quick installation</li>
+                    <li>Low maintenance costs, simple operation</li>
+                    <li>Enhances hotel's green image to attract environmentally conscious guests</li>
+                    <li>Government subsidy support reduces initial investment</li>
+                </ul>
+            </div>
+            <div class="solution-content" id="apartment">
+                <h3>Serviced Apartment Solution</h3>
+                <p>Optimized for the characteristics of long-term residents in serviced apartments, ensuring system stability and energy efficiency during continuous operation, providing 24/7 stable hot water supply while maximizing energy savings.</p>
+                <ul>
+                    <li>Continuous operation design ensures stable hot water supply</li>
+                    <li>Optimized algorithm for family-style water usage patterns</li>
+                    <li>Low-noise design, minimal impact on living environment</li>
+                    <li>Simple interface for easy management monitoring</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROI Calculator -->
+    <section class="section calculator" id="economics">
+        <div class="container">
+            <div class="section-title">
+                <h2>Economic Analysis</h2>
+                <p>Calculate how much the EcoHeat Loop system can save your hotel</p>
+            </div>
+            <div class="calculator-container">
+                <div class="calculator-inputs">
+                    <h3>Enter Your Hotel Information</h3>
+                    <div class="calculator-input">
+                        <label for="rooms">Number of Rooms</label>
+                        <input type="number" id="rooms" min="1" max="1000" value="150">
+                    </div>
+                    <div class="calculator-input">
+                        <label for="monthlyBill">Monthly Electricity Bill (MYR)</label>
+                        <input type="number" id="monthlyBill" min="1000" max="1000000" value="80000">
+                    </div>
+                    <div class="calculator-input">
+                        <label for="poolSize">Swimming Pool Size</label>
+                        <select id="poolSize">
+                            <option value="small">Small (None or Minimal)</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="large">Large</option>
+                        </select>
+                    </div>
+                    <div class="calculator-input">
+                        <label for="hotelType">Hotel Type</label>
+                        <select id="hotelType">
+                            <option value="resort">Resort/Luxury Hotel</option>
+                            <option value="business" selected>Business Hotel</option>
+                            <option value="boutique">Boutique Hotel</option>
+                        </select>
+                    </div>
+                    <button class="btn" id="calculateBtn">Calculate Savings</button>
+                </div>
+                <div class="calculator-results">
+                    <h3>Estimated Savings</h3>
+                    <div class="result-item">
+                        <span>Estimated System Cost:</span>
+                        <strong id="systemCost">MYR 450,000</strong>
+                    </div>
+                    <div class="result-item">
+                        <span>Monthly Energy Savings:</span>
+                        <strong id="monthlySavings">MYR 20,000</strong>
+                    </div>
+                    <div class="result-item">
+                        <span>Annual Energy Savings:</span>
+                        <strong id="annualSavings">MYR 240,000</strong>
+                    </div>
+                    <div class="result-item">
+                        <span>Payback Period:</span>
+                        <strong id="paybackPeriod">3.8 Years</strong>
+                    </div>
+                    <div class="result-item">
+                        <span>5-Year Total Savings:</span>
+                        <strong id="fiveYearSavings">MYR 750,000</strong>
+                    </div>
+                    <div class="result-item" style="border-bottom: none; padding-bottom: 0;">
+                        <span>Carbon Emission Reduction:</span>
+                        <strong id="carbonReduction">120 Tons/Year</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sustainability Section -->
+    <section class="section sdgs" id="sustainability">
+        <div class="container">
+            <div class="section-title">
+                <h2>Sustainability & SDGs</h2>
+                <p>EcoHeat Loop System supports United Nations Sustainable Development Goals</p>
+            </div>
+            <div class="sdgs-grid">
+                <div class="sdg-card">
+                    <div class="sdg-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h4>SDG 7: Clean Energy</h4>
+                    <p>Reduces dependence on fossil fuels by recovering waste heat, improving hotel energy efficiency.</p>
+                </div>
+                <div class="sdg-card">
+                    <div class="sdg-icon">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <h4>SDG 9: Industry Innovation</h4>
+                    <p>Adopts innovative heat recovery technology, driving the hotel industry toward sustainable operations.</p>
+                </div>
+                <div class="sdg-card">
+                    <div class="sdg-icon">
+                        <i class="fas fa-city"></i>
+                    </div>
+                    <h4>SDG 11: Sustainable Cities</h4>
+                    <p>Helps hotels reduce carbon footprint, supporting urban sustainability goals.</p>
+                </div>
+                <div class="sdg-card">
+                    <div class="sdg-icon">
+                        <i class="fas fa-recycle"></i>
+                    </div>
+                    <h4>SDG 12: Responsible Consumption</h4>
+                    <p>Transforms waste heat into usable energy, achieving resource recycling and reducing energy waste.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies -->
+    <section class="section case-studies" id="cases">
+        <div class="container">
+            <div class="section-title">
+                <h2>Case Studies</h2>
+                <p>Explore successful implementations of EcoHeat Loop in Malaysian hotels</p>
+            </div>
+            <div class="case-grid">
+                <div class="case-card">
+                    <div class="case-image" style="background-image: url('https://images.unsplash.com/photo-1564501049418-3c27787d01e8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="case-content">
+                        <h4>Kuala Lumpur Business Hotel</h4>
+                        <p><strong>Scale:</strong> 200 Rooms</p>
+                        <p><strong>Energy Savings:</strong> 28% reduction in energy costs post-installation</p>
+                        <p><strong>Payback Period:</strong> 3.2 years</p>
+                        <p>"The EcoHeat Loop system significantly reduced our operational costs while enhancing our hotel's green image."</p>
+                    </div>
+                </div>
+                <div class="case-card">
+                    <div class="case-image" style="background-image: url('https://images.unsplash.com/photo-1540541338287-41700207dee6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="case-content">
+                        <h4>Penang Resort</h4>
+                        <p><strong>Scale:</strong> 150 Villas + Large Swimming Pool</p>
+                        <p><strong>Energy Savings:</strong> 35% reduction in pool heating costs</p>
+                        <p><strong>Payback Period:</strong> 4.1 years</p>
+                        <p>"The system dramatically lowered our pool heating expenses, and guests have responded very positively to our environmental initiatives."</p>
+                    </div>
+                </div>
+                <div class="case-card">
+                    <div class="case-image" style="background-image: url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="case-content">
+                        <h4>Malacca Boutique Hotel</h4>
+                        <p><strong>Scale:</strong> 80 Rooms</p>
+                        <p><strong>Energy Savings:</strong> 32% reduction in overall energy consumption</p>
+                        <p><strong>Payback Period:</strong> 2.9 years</p>
+                        <p>"The compact design perfectly suited our limited installation space. The system operates reliably with minimal maintenance."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Section -->
+    <section class="section support">
+        <div class="container">
+            <div class="section-title">
+                <h2>Technical Support</h2>
+                <p>Comprehensive documentation, installation support, and maintenance services</p>
+            </div>
+            <div class="support-grid">
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h4>Technical Documentation Center</h4>
+                    <p>Complete system architecture diagrams, installation guides, operation manuals, and maintenance guides available for online viewing or PDF download.</p>
+                </div>
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h4>Online Support</h4>
+                    <p>Real-time chat support, technical issue submission forms, and on-site inspection scheduling for quick response to customer needs.</p>
+                </div>
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h4>Maintenance Services</h4>
+                    <p>Regular maintenance checks, preventive maintenance alerts, and emergency repair services to ensure long-term system stability.</p>
+                </div>
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h4>Training Resources</h4>
+                    <p>Operation training videos, maintenance training courses, and certified engineer programs to ensure customer teams can effectively manage the system.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Request a free energy audit or inquire about the EcoHeat Loop system</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-form">
+                    <h3>Project Inquiry Form</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Name *</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="hotelName">Hotel Name</label>
+                            <input type="text" id="hotelName">
+                        </div>
+                        <div class="form-group">
+                            <label for="rooms2">Number of Rooms</label>
+                            <input type="number" id="rooms2" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Inquiry Details</label>
+                            <textarea id="message" rows="5"></textarea>
+                        </div>
+                        <button type="submit" class="btn">Submit Inquiry</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4>Malaysia Headquarters</h4>
+                            <p>Level 23, Mercu 2, KL Eco City,<br>59200 Kuala Lumpur, Malaysia</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+603-1234 5678</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@ecoheatloop.com</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h4>Business Hours</h4>
+                            <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
+                            <p>Saturday: 9:00 AM - 1:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">EcoHeat<span>Loop</span></div>
+                    <p>Transforming hotel waste heat into valuable resources, enabling energy recycling, reducing operational costs, and supporting sustainable development.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#product">Product</a></li>
+                        <li><a href="#solutions">Solutions</a></li>
+                        <li><a href="#economics">Economics</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>More Information</h4>
+                    <ul>
+                        <li><a href="#sustainability">Sustainability</a></li>
+                        <li><a href="#cases">Case Studies</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                        <li><a href="#">Technical Docs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Follow Us</h4>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 EcoHeat Loop. All Rights Reserved. | Designed for Malaysian Hotel Energy Recovery Systems</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+        
+        // Solutions Tab Switching
+        const solutionTabs = document.querySelectorAll('.solution-tab');
+        const solutionContents = document.querySelectorAll('.solution-content');
+        
+        solutionTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const target = this.getAttribute('data-target');
+                
+                // Remove active state from all tabs
+                solutionTabs.forEach(t => t.classList.remove('active'));
+                // Hide all content
+                solutionContents.forEach(content => content.classList.remove('active'));
+                
+                // Activate current tab
+                this.classList.add('active');
+                // Show corresponding content
+                document.getElementById(target).classList.add('active');
+            });
+        });
+        
+        // ROI Calculator
+        document.getElementById('calculateBtn').addEventListener('click', function() {
+            const rooms = parseInt(document.getElementById('rooms').value);
+            const monthlyBill = parseInt(document.getElementById('monthlyBill').value);
+            const poolSize = document.getElementById('poolSize').value;
+            const hotelType = document.getElementById('hotelType').value;
+            
+            // Calculation logic
+            let systemCost = 0;
+            let savingsRate = 0;
+            
+            // Determine base cost and savings rate based on hotel type
+            if (hotelType === 'resort') {
+                systemCost = rooms * 3500;
+                savingsRate = 0.35;
+            } else if (hotelType === 'business') {
+                systemCost = rooms * 3000;
+                savingsRate = 0.28;
+            } else if (hotelType === 'boutique') {
+                systemCost = rooms * 2800;
+                savingsRate = 0.32;
+            }
+            
+            // Adjust based on pool size
+            if (poolSize === 'medium') systemCost += 50000;
+            if (poolSize === 'large') systemCost += 100000;
+            
+            // Calculate savings
+            const monthlySavings = monthlyBill * savingsRate;
+            const annualSavings = monthlySavings * 12;
+            const paybackYears = systemCost / annualSavings;
+            const fiveYearSavings = annualSavings * 5 - systemCost;
+            
+            // Carbon reduction estimation (rough estimate: every MYR 1000 saved reduces 0.5 tons of carbon)
+            const carbonReduction = (annualSavings / 1000) * 0.5;
+            
+            // Update result display
+            document.getElementById('systemCost').textContent = 'MYR ' + systemCost.toLocaleString();
+            document.getElementById('monthlySavings').textContent = 'MYR ' + Math.round(monthlySavings).toLocaleString();
+            document.getElementById('annualSavings').textContent = 'MYR ' + Math.round(annualSavings).toLocaleString();
+            document.getElementById('paybackPeriod').textContent = paybackYears.toFixed(1) + ' Years';
+            document.getElementById('fiveYearSavings').textContent = 'MYR ' + Math.round(fiveYearSavings).toLocaleString();
+            document.getElementById('carbonReduction').textContent = Math.round(carbonReduction) + ' Tons/Year';
+        });
+        
+        // Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your inquiry! We will contact you soon.');
+            this.reset();
+        });
+        
+        // Smooth Scroll Navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Close mobile menu
+                    document.querySelector('.nav-links').classList.remove('active');
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Calculate default values on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('calculateBtn').click();
+        });
+    </script>
+</body>
+</html>

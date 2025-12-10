@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoHeat Loop | 智能酒店能源回收系统</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* 全局样式 */
+        :root {
+            --primary: #2E8B57;
+            --secondary: #1E90FF;
+            --accent: #FF7F50;
+            --dark: #2C3E50;
+            --light: #F8F9FA;
+            --gray: #6C757D;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background: var(--primary);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: #267349;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background: #1a7ee6;
+        }
+        
+        /* 导航栏样式 */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+        
+        /* 首页英雄区域 */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 180px 0 100px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .hero-btns {
+            margin-top: 30px;
+        }
+        
+        .hero-btns .btn {
+            margin: 0 10px;
+        }
+        
+        /* 关键数据展示 */
+        .stats {
+            background-color: var(--light);
+            padding: 60px 0;
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .stat-text {
+            font-size: 1.1rem;
+            color: var(--gray);
+        }
+        
+        /* 产品介绍 */
+        .product-demo {
+            background-color: white;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .product-content {
+            padding: 25px;
+        }
+        
+        .product-content h3 {
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        /* 解决方案 */
+        .solutions {
+            background-color: var(--light);
+        }
+        
+        .solution-selector {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .solution-tab {
+            padding: 12px 25px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .solution-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .solution-content {
+            display: none;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .solution-content.active {
+            display: block;
+        }
+        
+        /* 投资回报计算器 */
+        .calculator {
+            background-color: white;
+        }
+        
+        .calculator-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .calculator-inputs {
+            background: var(--light);
+            padding: 30px;
+            border-radius: 10px;
+        }
+        
+        .calculator-input {
+            margin-bottom: 20px;
+        }
+        
+        .calculator-input label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .calculator-input input, .calculator-input select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .calculator-results {
+            background: var(--light);
+            padding: 30px;
+            border-radius: 10px;
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        /* 可持续发展目标 */
+        .sdgs {
+            background-color: var(--light);
+        }
+        
+        .sdgs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .sdg-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .sdg-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        /* 客户案例 */
+        .case-studies {
+            background-color: white;
+        }
+        
+        .case-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .case-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .case-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .case-content {
+            padding: 25px;
+        }
+        
+        /* 技术支持 */
+        .support {
+            background-color: var(--light);
+        }
+        
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .support-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .support-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        /* 联系我们 */
+        .contact {
+            background-color: white;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .contact-form {
+            background: var(--light);
+            padding: 40px;
+            border-radius: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .contact-info {
+            padding: 20px;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+        
+        .info-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-right: 15px;
+            margin-top: 5px;
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">EcoHeat<span>Loop</span></a>
+                <ul class="nav-links">
+                    <li><a href="#home">首页</a></li>
+                    <li><a href="#product">产品介绍</a></li>
+                    <li><a href="#solutions">解决方案</a></li>
+                    <li><a href="#economics">经济效益</a></li>
+                    <li><a href="#sustainability">可持续性</a></li>
+                    <li><a href="#cases">客户案例</a></li>
+                    <li><a href="#contact">联系我们</a></li>
+                </ul>
+                <div class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 首页英雄区域 -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>将酒店废热转化为宝贵资源</h1>
+            <p>EcoHeat Loop 智能能源回收系统，通过回收空调废气和淋浴废水中的热能，为酒店节省25-40%的能源成本，同时减少碳排放，实现可持续发展。</p>
+            <div class="hero-btns">
+                <a href="#contact" class="btn">获取免费能源审计</a>
+                <a href="#product" class="btn btn-secondary">了解系统详情</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关键数据展示 -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-number">30%</div>
+                    <div class="stat-text">平均节能率</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">3-5年</div>
+                    <div class="stat-text">投资回收期</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">40%</div>
+                    <div class="stat-text">碳排放减少</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">15+年</div>
+                    <div class="stat-text">系统寿命</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 产品介绍 -->
+    <section class="section product-demo" id="product">
+        <div class="container">
+            <div class="section-title">
+                <h2>产品介绍</h2>
+                <p>了解EcoHeat Loop系统的核心组件与工作原理</p>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div style="background-color: #e0f7fa; height: 200px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-wind" style="font-size: 4rem; color: var(--primary);"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3>废气热回收器</h3>
+                        <p>通过专有过滤系统回收空调排气中的高温热能（45-55°C），去除有害气体和杂质，转化为清洁热源。</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div style="background-color: #e8f5e9; height: 200px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-shower" style="font-size: 4rem; color: var(--primary);"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3>废水热交换器</h3>
+                        <p>回收淋浴废水中的中温热能（35-40°C），通过热交换技术预热新进冷水，降低加热能耗。</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div style="background-color: #fff3e0; height: 200px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-brain" style="font-size: 4rem; color: var(--primary);"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3>AI智能控制系统</h3>
+                        <p>基于实时数据分析，智能调度热能分配，优先满足游泳池、客房和Spa等设施的热水需求。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 解决方案 -->
+    <section class="section solutions" id="solutions">
+        <div class="container">
+            <div class="section-title">
+                <h2>解决方案</h2>
+                <p>针对不同类型与规模的酒店提供定制化方案</p>
+            </div>
+            <div class="solution-selector">
+                <div class="solution-tab active" data-target="resort">度假村/豪华酒店</div>
+                <div class="solution-tab" data-target="business">商务酒店</div>
+                <div class="solution-tab" data-target="boutique">精品酒店</div>
+                <div class="solution-tab" data-target="apartment">服务式公寓</div>
+            </div>
+            <div class="solution-content active" id="resort">
+                <h3>度假村/豪华酒店解决方案</h3>
+                <p>针对大型度假村和豪华酒店，EcoHeat Loop系统可高效回收空调废气和大量淋浴废水中的热能，优先供应游泳池、Spa中心和客房热水系统。系统采用模块化设计，可根据酒店规模灵活扩展。</p>
+                <ul>
+                    <li>大型中央热泵系统，支持多区域热能分配</li>
+                    <li>优先满足游泳池和Spa中心的恒温需求</li>
+                    <li>智能调度系统根据入住率自动调整能源分配</li>
+                    <li>与现有酒店管理系统无缝集成</li>
+                </ul>
+            </div>
+            <div class="solution-content" id="business">
+                <h3>商务酒店解决方案</h3>
+                <p>针对商务酒店的高客房周转率特点，优化系统在高峰时段的能源分配策略，确保所有客房热水供应稳定，同时最大化能源回收效率。</p>
+                <ul>
+                    <li>针对早晚用水高峰的智能调度算法</li>
+                    <li>紧凑型设计，适应城市酒店有限空间</li>
+                    <li>快速投资回报，通常3-4年收回成本</li>
+                    <li>支持远程监控和维护</li>
+                </ul>
+            </div>
+            <div class="solution-content" id="boutique">
+                <h3>精品酒店解决方案</h3>
+                <p>为小型精品酒店提供经济高效的解决方案，系统规模适中，安装便捷，不破坏酒店原有设计美学，同时显著降低运营成本。</p>
+                <ul>
+                    <li>紧凑型模块化设计，安装快捷</li>
+                    <li>低维护成本，操作简便</li>
+                    <li>增强酒店绿色形象，吸引环保意识客人</li>
+                    <li>政府补贴支持，降低初始投资</li>
+                </ul>
+            </div>
+            <div class="solution-content" id="apartment">
+                <h3>服务式公寓解决方案</h3>
+                <p>针对服务式公寓长期住客的特点，优化系统在连续运行中的稳定性和能效表现，确保24小时稳定热水供应，同时最大化节能效果。</p>
+                <ul>
+                    <li>连续运行设计，确保稳定热水供应</li>
+                    <li>针对家庭式用水模式的优化算法</li>
+                    <li>低噪音设计，不影响居住环境</li>
+                    <li>简易操作界面，方便管理人员监控</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 投资回报计算器 -->
+    <section class="section calculator" id="economics">
+        <div class="container">
+            <div class="section-title">
+                <h2>经济效益分析</h2>
+                <p>计算EcoHeat Loop系统能为您的酒店节省多少成本</p>
+            </div>
+            <div class="calculator-container">
+                <div class="calculator-inputs">
+                    <h3>输入您的酒店信息</h3>
+                    <div class="calculator-input">
+                        <label for="rooms">客房数量</label>
+                        <input type="number" id="rooms" min="1" max="1000" value="150">
+                    </div>
+                    <div class="calculator-input">
+                        <label for="monthlyBill">月度电费（马币）</label>
+                        <input type="number" id="monthlyBill" min="1000" max="1000000" value="80000">
+                    </div>
+                    <div class="calculator-input">
+                        <label for="poolSize">游泳池规模</label>
+                        <select id="poolSize">
+                            <option value="small">小型（无或很小）</option>
+                            <option value="medium" selected>中型</option>
+                            <option value="large">大型</option>
+                        </select>
+                    </div>
+                    <div class="calculator-input">
+                        <label for="hotelType">酒店类型</label>
+                        <select id="hotelType">
+                            <option value="resort">度假村/豪华酒店</option>
+                            <option value="business" selected>商务酒店</option>
+                            <option value="boutique">精品酒店</option>
+                        </select>
+                    </div>
+                    <button class="btn" id="calculateBtn">计算节省金额</button>
+                </div>
+                <div class="calculator-results">
+                    <h3>预估节省结果</h3>
+                    <div class="result-item">
+                        <span>预估系统成本：</span>
+                        <strong id="systemCost">RM 450,000</strong>
+                    </div>
+                    <div class="result-item">
+                        <span>月度节能金额：</span>
+                        <strong id="monthlySavings">RM 20,000</strong>
+                    </div>
+                    <div class="result-item">
+                        <span>年度节能金额：</span>
+                        <strong id="annualSavings">RM 240,000</strong>
+                    </div>
+                    <div class="result-item">
+                        <span>投资回收期：</span>
+                        <strong id="paybackPeriod">3.8 年</strong>
+                    </div>
+                    <div class="result-item">
+                        <span>5年总节省：</span>
+                        <strong id="fiveYearSavings">RM 750,000</strong>
+                    </div>
+                    <div class="result-item" style="border-bottom: none; padding-bottom: 0;">
+                        <span>碳排放减少：</span>
+                        <strong id="carbonReduction">120 吨/年</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 可持续发展目标 -->
+    <section class="section sdgs" id="sustainability">
+        <div class="container">
+            <div class="section-title">
+                <h2>可持续性与SDGs</h2>
+                <p>EcoHeat Loop系统支持联合国可持续发展目标</p>
+            </div>
+            <div class="sdgs-grid">
+                <div class="sdg-card">
+                    <div class="sdg-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h4>SDG 7: 清洁能源</h4>
+                    <p>通过回收废热，减少对化石燃料的依赖，提高酒店能源利用效率。</p>
+                </div>
+                <div class="sdg-card">
+                    <div class="sdg-icon">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <h4>SDG 9: 产业创新</h4>
+                    <p>采用创新热回收技术，推动酒店行业向可持续运营模式转型。</p>
+                </div>
+                <div class="sdg-card">
+                    <div class="sdg-icon">
+                        <i class="fas fa-city"></i>
+                    </div>
+                    <h4>SDG 11: 可持续城市</h4>
+                    <p>帮助酒店减少碳足迹，支持城市可持续发展目标。</p>
+                </div>
+                <div class="sdg-card">
+                    <div class="sdg-icon">
+                        <i class="fas fa-recycle"></i>
+                    </div>
+                    <h4>SDG 12: 负责任消费</h4>
+                    <p>将废热转化为可用能源，实现资源循环利用，减少能源浪费。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 客户案例 -->
+    <section class="section case-studies" id="cases">
+        <div class="container">
+            <div class="section-title">
+                <h2>客户案例</h2>
+                <p>探索EcoHeat Loop系统在马来西亚酒店的成功应用</p>
+            </div>
+            <div class="case-grid">
+                <div class="case-card">
+                    <div class="case-image" style="background-image: url('https://images.unsplash.com/photo-1564501049418-3c27787d01e8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="case-content">
+                        <h4>吉隆坡商务酒店</h4>
+                        <p><strong>规模：</strong> 200间客房</p>
+                        <p><strong>节能效果：</strong> 安装后能源成本降低28%</p>
+                        <p><strong>投资回收期：</strong> 3.2年</p>
+                        <p>"EcoHeat Loop系统显著降低了我们的运营成本，同时提升了酒店的绿色形象。"</p>
+                    </div>
+                </div>
+                <div class="case-card">
+                    <div class="case-image" style="background-image: url('https://images.unsplash.com/photo-1540541338287-41700207dee6?ixlib=rb-4.0.3&auto=format&fit=crop&w-800&q=80');"></div>
+                    <div class="case-content">
+                        <h4>槟城度假村</h4>
+                        <p><strong>规模：</strong> 150间别墅 + 大型游泳池</p>
+                        <p><strong>节能效果：</strong> 游泳池加热成本降低35%</p>
+                        <p><strong>投资回收期：</strong> 4.1年</p>
+                        <p>"系统显著降低了游泳池的加热成本，客人对酒店的环保举措反馈非常积极。"</p>
+                    </div>
+                </div>
+                <div class="case-card">
+                    <div class="case-image" style="background-image: url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="case-content">
+                        <h4>马六甲精品酒店</h4>
+                        <p><strong>规模：</strong> 80间客房</p>
+                        <p><strong>节能效果：</strong> 整体能源消耗降低32%</p>
+                        <p><strong>投资回收期：</strong> 2.9年</p>
+                        <p>"紧凑型设计非常适合我们有限的安装空间，系统运行稳定，维护简单。"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技术支持 -->
+    <section class="section support">
+        <div class="container">
+            <div class="section-title">
+                <h2>技术支持</h2>
+                <p>全面的技术文档、安装支持与维护服务</p>
+            </div>
+            <div class="support-grid">
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h4>技术文档中心</h4>
+                    <p>提供完整的系统架构图、安装指南、操作手册和维护指南，可在线浏览或下载PDF版本。</p>
+                </div>
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h4>在线支持</h4>
+                    <p>提供实时聊天支持、技术问题提交表单和预约现场勘察服务，快速响应客户需求。</p>
+                </div>
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h4>维护服务</h4>
+                    <p>提供定期维护检查、预防性维护提醒和紧急维修服务，确保系统长期稳定运行。</p>
+                </div>
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h4>培训资源</h4>
+                    <p>提供操作培训视频、维护培训课程和认证工程师计划，确保客户团队能有效管理系统。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>联系我们</h2>
+                <p>获取免费能源审计或咨询EcoHeat Loop系统详情</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-form">
+                    <h3>项目咨询表</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">姓名 *</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">邮箱 *</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">电话</label>
+                            <input type="tel" id="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="hotelName">酒店名称</label>
+                            <input type="text" id="hotelName">
+                        </div>
+                        <div class="form-group">
+                            <label for="rooms2">客房数量</label>
+                            <input type="number" id="rooms2" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">咨询内容</label>
+                            <textarea id="message" rows="5"></textarea>
+                        </div>
+                        <button type="submit" class="btn">提交咨询</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <h3>联系信息</h3>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4>马来西亚总部</h4>
+                            <p>Level 23, Mercu 2, KL Eco City,<br>59200 Kuala Lumpur, Malaysia</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4>电话</h4>
+                            <p>+603-1234 5678</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4>邮箱</h4>
+                            <p>info@ecoheatloop.com</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h4>工作时间</h4>
+                            <p>周一至周五: 9:00 AM - 6:00 PM</p>
+                            <p>周六: 9:00 AM - 1:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">EcoHeat<span>Loop</span></div>
+                    <p>将酒店废热转化为宝贵资源，实现能源循环利用，降低运营成本，支持可持续发展。</p>
+                </div>
+                <div class="footer-links">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="#home">首页</a></li>
+                        <li><a href="#product">产品介绍</a></li>
+                        <li><a href="#solutions">解决方案</a></li>
+                        <li><a href="#economics">经济效益</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>更多信息</h4>
+                    <ul>
+                        <li><a href="#sustainability">可持续性</a></li>
+                        <li><a href="#cases">客户案例</a></li>
+                        <li><a href="#contact">联系我们</a></li>
+                        <li><a href="#">技术文档</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>关注我们</h4>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 EcoHeat Loop. 版权所有。 | 设计用于马来西亚酒店能源回收系统</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 移动端菜单切换
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+        
+        // 解决方案标签切换
+        const solutionTabs = document.querySelectorAll('.solution-tab');
+        const solutionContents = document.querySelectorAll('.solution-content');
+        
+        solutionTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const target = this.getAttribute('data-target');
+                
+                // 移除所有标签的活动状态
+                solutionTabs.forEach(t => t.classList.remove('active'));
+                // 隐藏所有内容
+                solutionContents.forEach(content => content.classList.remove('active'));
+                
+                // 激活当前标签
+                this.classList.add('active');
+                // 显示对应内容
+                document.getElementById(target).classList.add('active');
+            });
+        });
+        
+        // 投资回报计算器
+        document.getElementById('calculateBtn').addEventListener('click', function() {
+            const rooms = parseInt(document.getElementById('rooms').value);
+            const monthlyBill = parseInt(document.getElementById('monthlyBill').value);
+            const poolSize = document.getElementById('poolSize').value;
+            const hotelType = document.getElementById('hotelType').value;
+            
+            // 计算逻辑
+            let systemCost = 0;
+            let savingsRate = 0;
+            
+            // 根据酒店类型确定基础成本和节能率
+            if (hotelType === 'resort') {
+                systemCost = rooms * 3500;
+                savingsRate = 0.35;
+            } else if (hotelType === 'business') {
+                systemCost = rooms * 3000;
+                savingsRate = 0.28;
+            } else if (hotelType === 'boutique') {
+                systemCost = rooms * 2800;
+                savingsRate = 0.32;
+            }
+            
+            // 根据游泳池规模调整
+            if (poolSize === 'medium') systemCost += 50000;
+            if (poolSize === 'large') systemCost += 100000;
+            
+            // 计算节省金额
+            const monthlySavings = monthlyBill * savingsRate;
+            const annualSavings = monthlySavings * 12;
+            const paybackYears = systemCost / annualSavings;
+            const fiveYearSavings = annualSavings * 5 - systemCost;
+            
+            // 碳排放减少（粗略估算：每节省1000马币电费约减少0.5吨碳排放）
+            const carbonReduction = (annualSavings / 1000) * 0.5;
+            
+            // 更新结果显示
+            document.getElementById('systemCost').textContent = 'RM ' + systemCost.toLocaleString();
+            document.getElementById('monthlySavings').textContent = 'RM ' + Math.round(monthlySavings).toLocaleString();
+            document.getElementById('annualSavings').textContent = 'RM ' + Math.round(annualSavings).toLocaleString();
+            document.getElementById('paybackPeriod').textContent = paybackYears.toFixed(1) + ' 年';
+            document.getElementById('fiveYearSavings').textContent = 'RM ' + Math.round(fiveYearSavings).toLocaleString();
+            document.getElementById('carbonReduction').textContent = Math.round(carbonReduction) + ' 吨/年';
+        });
+        
+        // 表单提交处理
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('感谢您的咨询！我们会尽快与您联系。');
+            this.reset();
+        });
+        
+        // 平滑滚动导航
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // 关闭移动端菜单
+                    document.querySelector('.nav-links').classList.remove('active');
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // 页面加载时计算默认值
+        window.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('calculateBtn').click();
+        });
+    </script>
+</body>
+</html>
